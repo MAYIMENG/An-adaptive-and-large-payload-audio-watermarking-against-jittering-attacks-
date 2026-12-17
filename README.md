@@ -4,25 +4,24 @@
 
 ## 仓库结构
 
-按下面的目录摆放已上传的文件。脚本会根据自身所在位置查找其他代码和 WAV，目录名与文件名需对应。
+GitHub 仓库按以下目录组织严格复现代码、改进代码和输入音频。
 
 ```text
 仓库根目录/
 ├── README.md
-├── 复现资料/
+├── 严格复现版/
 │   ├── reproduce.py
 │   └── run_table2.py
-├── 改进复现/
+├── 改进版/
 │   ├── 改进复现.py
 │   └── 画图.py
-└── 六类音乐复现/
-    └── 输入WAV/
-        ├── Electronic.wav
-        ├── Folk.wav
-        ├── Funk.wav
-        ├── Jazz.wav
-        ├── Pop.wav
-        └── Rock.wav
+└── 输入WAV/
+    ├── Electronic.wav
+    ├── Folk.wav
+    ├── Funk.wav
+    ├── Jazz.wav
+    ├── Pop.wav
+    └── Rock.wav
 ```
 
 | 文件 | 用途 |
@@ -38,6 +37,19 @@
 
 ```powershell
 python -m pip install numpy scipy pandas matplotlib "soundfile>=0.13,<1" imageio-ffmpeg
+```
+
+### 准备本地运行目录
+
+原脚本会从 `复现资料/` 和 `六类音乐复现/输入WAV/` 查找依赖。仓库使用上面的展示目录，可以在 PowerShell 中执行以下命令，生成符合脚本路径要求的本地运行副本。后续命令都在进入的 `.运行副本` 目录中执行。
+
+```powershell
+$runDir = ".运行副本"
+New-Item -ItemType Directory -Force -Path "$runDir/复现资料", "$runDir/改进复现", "$runDir/六类音乐复现/输入WAV" | Out-Null
+Copy-Item -LiteralPath "严格复现版/reproduce.py", "严格复现版/run_table2.py" -Destination "$runDir/复现资料"
+Copy-Item -LiteralPath "改进版/改进复现.py", "改进版/画图.py" -Destination "$runDir/改进复现"
+Copy-Item -Path "输入WAV/*.wav" -Destination "$runDir/六类音乐复现/输入WAV"
+Set-Location -LiteralPath $runDir
 ```
 
 ### 1. 运行基础示例和六曲目复现
